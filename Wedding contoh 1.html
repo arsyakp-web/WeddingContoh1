@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Arsya & Yudha</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animate Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf7f2;
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+        .font-aesthetic {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Falling Petals Animation */
+        .petal {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            pointer-events: none;
+            z-index: 50;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Animasi Kelopak Bunga Gugur -->
+    <div id="petal-container"></div>
+
+    <!-- Audio Musik (Kisah Romantis) -->
+    <audio id="bg-music" loop>
+        <!-- Menggunakan link audio Kisah Romantis (Lalahuta / The Bakuucakar style sample) -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-acoustic-wedding-114407.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. COVER / OPENING ENVELOPE -->
+    <div id="envelope-screen" class="fixed inset-0 z-50 bg-[#e8e2d5] flex flex-col justify-center items-center text-center p-6 transition-transform duration-1000">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md w-full border-2 border-[#c5a880] relative">
+            <div class="text-xs uppercase tracking-widest text-gray-500 mb-2">The Wedding Of</div>
+            <h1 class="text-4xl font-aesthetic text-[#8c6d46] mb-4">Arsya & Yudha</h1>
+            
+            <!-- SVG Ilustrasi Pasangan -->
+            <div class="w-32 h-32 mx-auto my-4 bg-[#f4efe6] rounded-full flex items-center justify-center border border-[#d4af37] shadow-inner">
+                <svg class="w-20 h-20 text-[#8c6d46]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <div id="guest-name" class="text-xl font-bold text-[#5c4033] mb-6 underline decoration-[#c5a880]">
+                Nama Tamu
+            </div>
+
+            <button onclick="openInvitation()" class="bg-[#8c6d46] hover:bg-[#6e5333] text-white px-6 py-3 rounded-full font-semibold shadow-lg transition duration-300 flex items-center justify-center mx-auto space-x-2">
+                <i class="fa-solid fa-envelope-open"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT (Sembunyi sebelum dibuka) -->
+    <div id="main-content" class="hidden">
+        
+        <!-- Header / Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center items-center text-center p-6 bg-cover bg-center relative" style="background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80');">
+            <h2 class="text-lg tracking-widest uppercase text-gray-600 mb-2" data-aos="fade-down">Walimatul Ursy</h2>
+            <h1 class="text-6xl font-aesthetic text-[#8c6d46] my-4" data-aos="zoom-in">Arsya & Yudha</h1>
+            <p class="text-md text-gray-700 font-semibold" data-aos="fade-up">Jumat, 13 Maret 2026</p>
+            
+            <!-- Countdown Timer -->
+            <div class="flex space-x-4 my-8" data-aos="fade-up">
+                <div class="bg-white/80 backdrop-blur-sm p-3 rounded-lg w-16 shadow">
+                    <span id="days" class="text-2xl font-bold text-[#8c6d46]">00</span>
+                    <div class="text-xs text-gray-500">Hari</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm p-3 rounded-lg w-16 shadow">
+                    <span id="hours" class="text-2xl font-bold text-[#8c6d46]">00</span>
+                    <div class="text-xs text-gray-500">Jam</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm p-3 rounded-lg w-16 shadow">
+                    <span id="minutes" class="text-2xl font-bold text-[#8c6d46]">00</span>
+                    <div class="text-xs text-gray-500">Menit</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur-sm p-3 rounded-lg w-16 shadow">
+                    <span id="seconds" class="text-2xl font-bold text-[#8c6d46]">00</span>
+                    <div class="text-xs text-gray-500">Detik</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="py-16 px-6 max-w-4xl mx-auto text-center">
+            <h3 class="text-3xl font-aesthetic text-[#8c6d46] mb-8" data-aos="fade-up">Mempelai</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                
+                <!-- Bride -->
+                <div data-aos="fade-right" class="bg-white p-6 rounded-2xl shadow-md border border-amber-100">
+                    <div class="w-36 h-36 mx-auto rounded-full overflow-hidden border-4 border-[#c5a880] mb-4">
+                        <!-- Canvas / Gambar Ilustrasi Pantai Bride -->
+                        <div class="w-full h-full bg-[#e8e2d5] flex items-center justify-center text-4xl text-[#8c6d46]">👰‍♀️</div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800">Arsya Khania Putri</h4>
+                    <p class="text-sm text-gray-500 mt-2">Putri dari Bapak Lilis & Ibu Asep</p>
+                </div>
+
+                <!-- Groom -->
+                <div data-aos="fade-left" class="bg-white p-6 rounded-2xl shadow-md border border-amber-100">
+                    <div class="w-36 h-36 mx-auto rounded-full overflow-hidden border-4 border-[#c5a880] mb-4">
+                        <!-- Canvas / Gambar Ilustrasi Pantai Groom -->
+                        <div class="w-full h-full bg-[#e8e2d5] flex items-center justify-center text-4xl text-[#8c6d46]">🤵‍♂️</div>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-800">Yudha Trio Al Hadidd</h4>
+                    <p class="text-sm text-gray-500 mt-2">Putra dari Bapak A & Ibu B</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Event Detail & Google Maps -->
+        <section class="py-16 px-6 bg-[#f4efe6] text-center">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-lg" data-aos="zoom-in">
+                <h3 class="text-3xl font-aesthetic text-[#8c6d46] mb-4">Waktu & Lokasi</h3>
+                <div class="my-6">
+                    <h4 class="font-bold text-lg text-gray-700">AKAD NIKAH & RESEPSI</h4>
+                    <p class="text-gray-600">Jumat, 13 Maret 2026</p>
+                    <p class="text-gray-600 font-semibold">Pukul 16:00 WIB - Selesai</p>
+                </div>
+                <hr class="my-6 border-dashed border-gray-300">
+                <div class="mb-6">
+                    <h4 class="font-bold text-lg text-gray-700">VENUE</h4>
+                    <p class="text-gray-800 font-semibold">Bloof Cafe</p>
+                    <p class="text-sm text-gray-500">Jl. Contoh Alamat Bloof Cafe No. 123</p>
+                </div>
+
+                <!-- Google Maps Embed Placeholder -->
+                <div class="w-full h-64 rounded-xl overflow-hidden shadow-inner mb-6">
+                    <iframe 
+                        class="w-full h-full border-0" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8000000000004!2d107.61000000000001!3d-6.9100000000000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTQnMzYuMCJTIDEwN8KwMzYnMzYuMCJF!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <a href="https://maps.google.com" target="_blank" class="inline-flex items-center space-x-2 bg-[#8c6d46] text-white px-5 py-2.5 rounded-full hover:bg-[#6e5333] transition">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Buka Google Maps</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="py-16 px-6 max-w-4xl mx-auto text-center">
+            <h3 class="text-3xl font-aesthetic text-[#8c6d46] mb-8" data-aos="fade-up">Galeri Momen</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" class="rounded-lg shadow hover:opacity-90 transition object-cover h-48 w-full" alt="Gallery 1">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" class="rounded-lg shadow hover:opacity-90 transition object-cover h-48 w-full" alt="Gallery 2">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" class="rounded-lg shadow hover:opacity-90 transition object-cover h-48 w-full" alt="Gallery 3">
+            </div>
+        </section>
+
+        <!-- RSVP Form (Terkoneksi ke WhatsApp) -->
+        <section class="py-16 px-6 bg-[#e8e2d5]">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-lg" data-aos="fade-up">
+                <h3 class="text-3xl font-aesthetic text-center text-[#8c6d46] mb-2">Konfirmasi Kehadiran</h3>
+                <p class="text-xs text-center text-gray-500 mb-6">Mohon konfirmasi kehadiran Anda di bawah ini:</p>
+                
+                <form id="rsvp-form" onsubmit="sendRSVPToWA(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Anda</label>
+                        <input type="text" id="rsvp-name" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#8c6d46] outline-none" placeholder="Masukkan nama anda">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Konfirmasi Kehadiran</label>
+                        <select id="rsvp-status" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#8c6d46] outline-none">
+                            <option value="Hadir">Ya, Saya Akan Hadir</option>
+                            <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Jumlah Tamu</label>
+                        <input type="number" id="rsvp-count" min="1" max="5" value="1" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#8c6d46] outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebd59] text-white py-3 rounded-lg font-bold transition flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Kirim via WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Amplop Digital -->
+        <section class="py-16 px-6 max-w-xl mx-auto text-center" data-aos="fade-up">
+            <h3 class="text-3xl font-aesthetic text-[#8c6d46] mb-4">Amplop Digital</h3>
+            <p class="text-sm text-gray-600 mb-8">Doa restu Anda merupakan hadiah terindah bagi kami. Namun jika ingin memberi hadiah cashless, Anda dapat menggunakan rekening di bawah ini:</p>
+
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 mb-4">
+                <div class="font-bold text-lg text-gray-800">BANK BCA</div>
+                <div class="text-xl font-mono text-[#8c6d46] my-2" id="norek-1">1234-5678-90</div>
+                <div class="text-sm text-gray-500 mb-3">a.n. Arsya Khania Putri</div>
+                <button onclick="copyText('norek-1')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded border transition">
+                    <i class="fa-regular fa-copy"></i> Salin No. Rekening
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 bg-[#4a3b2c] text-white text-center text-sm">
+            <p>Terima Kasih Atas Doa & Restu Anda</p>
+            <p class="font-aesthetic text-2xl mt-2 text-[#c5a880]">Arsya & Yudha</p>
+        </footer>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // 1. Ambil Parameter Nama Tamu dari URL (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to') || 'Tamu Undangan';
+        document.getElementById('guest-name').innerText = guestName;
+        document.getElementById('rsvp-name').value = guestName !== 'Tamu Undangan' ? guestName : '';
+
+        // 2. Fungsi Pembuka Amplop & Play Musik
+        function openInvitation() {
+            document.getElementById('envelope-screen').style.transform = 'translateY(-100%)';
+            document.getElementById('main-content').classList.remove('hidden');
+            
+            // Audio Play
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(e => console.log("Autoplay blocked by browser policy"));
+        }
+
+        // 3. Countdown Timer (13 Maret 2026 16:00)
+        const targetDate = new Date("March 13, 2026 16:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance > 0) {
+                document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // 4. RSVP Ke WhatsApp
+        function sendRSVPToWA(e) {
+            e.preventDefault();
+            const phoneNumber = "6281234567890"; // <-- GANTI DENGAN NOMOR WA KAMU (Format: 628xxx)
+            const name = document.getElementById('rsvp-name').value;
+            const status = document.getElementById('rsvp-status').value;
+            const count = document.getElementById('rsvp-count').value;
+
+            const text = `Halo Arsya & Yudha, Saya *${name}* mengonfirmasi bahwa saya *${status}* (Jumlah: ${count} orang) untuk acara pernikahan kalian. Terima kasih!`;
+            const encodedText = encodeURIComponent(text);
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedText}`, '_blank');
+        }
+
+        // 5. Salin Rekening
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            alert("Nomor rekening berhasil disalin!");
+        }
+
+        // 6. Animasi Kelopak Bunga Gugur (Petal Effect)
+        function createPetal() {
+            const container = document.getElementById('petal-container');
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = '🌸';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+            petal.style.fontSize = Math.random() * 10 + 10 + 'px';
+            container.appendChild(petal);
+
+            setTimeout(() => { petal.remove(); }, 7000);
+        }
+        setInterval(createPetal, 400);
+    </script>
+</body>
+</html>
